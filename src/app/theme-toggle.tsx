@@ -1,7 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { THEME_COOKIE, type Theme, themeClass } from "./theme.ts";
+import { THEME_COOKIE, type Theme } from "./theme.ts";
 
 const CHOICES: [Theme, string][] = [
   ["light", "Light"],
@@ -11,16 +12,17 @@ const CHOICES: [Theme, string][] = [
 
 const ONE_YEAR_S = 60 * 60 * 24 * 365;
 
-// Switches the page at once and keeps the choice in a cookie, so the next
-// page the server renders is already in it.
+// Keeps the choice in a cookie and re-renders the page from the server, so the
+// class on <html> only ever comes from the cookie. Setting the class here
+// instead would leave React's last committed class behind, and a later refresh
+// that sends that same class would not undo a change made in another tab.
 export function ThemeToggle({ initial }: { initial: Theme }) {
+  const router = useRouter();
   const [theme, setTheme] = useState(initial);
   const choose = (next: Theme) => {
     setTheme(next);
     document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=${ONE_YEAR_S}; samesite=lax`;
-    // The layout gives <html> no other class, so this matches what the server
-    // renders for the new cookie.
-    document.documentElement.className = themeClass(next) ?? "";
+    router.refresh();
   };
   return (
     <div

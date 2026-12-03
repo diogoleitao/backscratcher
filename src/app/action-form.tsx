@@ -39,10 +39,12 @@ export function ActionForm({
 
 // An input that keeps what was submitted when the action fails. React resets
 // the form after every action, back to the default value, so a failed action
-// makes the submitted value the default.
+// makes the submitted value the default. A className is added to the input's
+// own classes, not put in their place.
 export function Field({
   name,
   defaultValue,
+  className = "",
   ...props
 }: ComponentProps<"input"> & { name: string }) {
   const submitted = useContext(SubmittedValues);
@@ -50,7 +52,7 @@ export function Field({
     <input
       name={name}
       defaultValue={submitted?.[name] ?? defaultValue}
-      className="w-72 max-w-full rounded-md border border-border bg-canvas px-3 py-1 text-sm placeholder:text-fg-muted focus:border-accent focus:outline-2 focus:outline-accent/40"
+      className={`w-72 max-w-full rounded-md border border-border bg-canvas px-3 py-1 text-sm placeholder:text-fg-muted focus:border-accent focus:outline-2 focus:outline-accent/40 ${className}`}
       {...props}
     />
   );

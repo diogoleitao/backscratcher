@@ -20,14 +20,16 @@ const BUTTON_TEXT = {
   danger: "text-danger",
 };
 
-// A GitHub-style button; it takes every prop a <button> does.
+// A GitHub-style button; it takes every prop a <button> does. A className is
+// added to the button's own classes, not put in their place.
 export function Button({
   variant = "default",
+  className = "",
   ...props
 }: ComponentProps<"button"> & { variant?: keyof typeof BUTTON_TEXT }) {
   return (
     <button
-      className={`cursor-pointer rounded-md border border-border bg-button px-3 py-1 text-sm font-medium hover:bg-button-hover disabled:cursor-default disabled:opacity-60 ${BUTTON_TEXT[variant]}`}
+      className={`cursor-pointer rounded-md border border-border bg-button px-3 py-1 text-sm font-medium hover:bg-button-hover disabled:cursor-default disabled:opacity-60 ${BUTTON_TEXT[variant]} ${className}`}
       {...props}
     />
   );

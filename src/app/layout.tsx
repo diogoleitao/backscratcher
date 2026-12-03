@@ -18,7 +18,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <header className="border-b border-border bg-canvas-subtle">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <h1 className="text-lg font-semibold">Backscratcher</h1>
-            <ThemeToggle initial={theme} />
+            {/* Keyed on the theme, so a refresh after a change in another tab resets the pressed choice. */}
+            <ThemeToggle key={theme} initial={theme} />
           </div>
         </header>
         <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">{children}</main>

@@ -19,9 +19,12 @@ export function AddProjectForm() {
   );
 }
 
+// The form takes no box of its own, so the button and any error sit in the
+// Project's row: the error wraps onto a full-width line under it rather than
+// widening the form and squeezing the path.
 export function RemoveProjectButton({ project }: { project: Project }) {
   return (
-    <ActionForm action={removeProject} label={`Remove ${project.path}`} className="ml-auto">
+    <ActionForm action={removeProject} label={`Remove ${project.path}`} className="contents">
       <input type="hidden" name="path" value={project.path} />
       <Button type="submit" variant="danger">
         Remove
